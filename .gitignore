@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Original uncompressed reels (kept locally for re-export, not deployed)
+# ~840 MB total — must NOT be committed to GitHub
+assets/originals/
+
+# Logs
+*.log

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Filipenko — Reels Editor</title>
+    <meta name="description" content="Reels editor for creators & brands. Dynamic short-form video editing that holds attention.">
+    <meta property="og:title" content="Michael Filipenko — Reels Editor">
+    <meta property="og:description" content="Reels editor for creators & brands.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav__container">
+            <a href="#hero" class="nav__logo">Michael Filipenko</a>
+            <div class="nav__links">
+                <a href="#works" class="nav__link" data-i18n="nav.works">Work</a>
+                <a href="#about" class="nav__link" data-i18n="nav.about">About</a>
+                <a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
+                <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+                    <span class="lang-toggle__opt" data-lang="en">EN</span>
+                    <span class="lang-toggle__sep">/</span>
+                    <span class="lang-toggle__opt" data-lang="ru">RU</span>
+                </button>
+                <a href="https://t.me/lomeat" target="_blank" rel="noopener" class="nav__link nav__link--cta" data-i18n="nav.cta">Let's talk</a>
+            </div>
+            <button class="nav__burger" id="nav-burger" aria-label="Open menu">
+                <span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu__links">
+            <a href="#works" class="mobile-menu__link" data-i18n="nav.works">Work</a>
+            <a href="#about" class="mobile-menu__link" data-i18n="nav.about">About</a>
+            <a href="#contact" class="mobile-menu__link" data-i18n="nav.contact">Contact</a>
+            <button class="lang-toggle lang-toggle--mobile" id="lang-toggle-mobile" aria-label="Switch language">
+                <span class="lang-toggle__opt" data-lang="en">EN</span>
+                <span class="lang-toggle__sep">/</span>
+                <span class="lang-toggle__opt" data-lang="ru">RU</span>
+            </button>
+            <a href="https://t.me/lomeat" target="_blank" rel="noopener" class="mobile-menu__link mobile-menu__link--cta" data-i18n="nav.cta">Let's talk</a>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero__glow"></div>
+        <div class="container">
+            <div class="hero__content">
+                <div class="hero__badge">
+                    <span class="hero__badge-dot"></span>
+                    <span data-i18n="hero.badge">Open for new projects</span>
+                </div>
+                <h1 class="hero__title">
+                    <span data-i18n="hero.title1">Reels editor</span><br>
+                    <span class="hero__title-dim" data-i18n="hero.title2">for creators</span><br>
+                    <span data-i18n="hero.title3">& brands</span>
+                </h1>
+                <p class="hero__subtitle" data-i18n="hero.subtitle">I help creators and brands grow views and retention through dynamic short-form editing.</p>
+                <div class="hero__actions">
+                    <a href="https://t.me/lomeat" target="_blank" rel="noopener" class="btn btn--primary">
+                        <span data-i18n="hero.ctaPrimary">Discuss on Telegram</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#works" class="btn btn--ghost" data-i18n="hero.ctaSecondary">View work</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero__scroll"><div class="hero__scroll-line"></div></div>
+    </section>
+
+    <!-- Works -->
+    <section class="works" id="works">
+        <div class="container">
+            <div class="section-header" data-animate>
+                <span class="section-label" data-i18n="works.label">Portfolio</span>
+                <h2 class="section-title" data-i18n="works.title">Selected work</h2>
+                <p class="section-subtitle" data-i18n="works.subtitle">Tap a reel to play with sound, tap again to pause.</p>
+            </div>
+            <div class="works__grid" id="works-grid">
+                <!-- Reels are injected by script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header" data-animate>
+                <span class="section-label" data-i18n="about.label">About</span>
+                <h2 class="section-title" data-i18n="about.title">Who's editing</h2>
+            </div>
+            <div class="about__content" data-animate>
+                <p class="about__text" data-i18n="about.p1">I'm [YOUR NAME], a short-form video editor focused on Reels, Shorts and TikTok. I turn raw footage into fast-paced, story-driven clips built to stop the scroll.</p>
+                <p class="about__text" data-i18n="about.p2">Over the past few years I've worked with creators and brands to sharpen their hooks, tighten pacing and lift retention — so every reel earns its place in the feed.</p>
+                <p class="about__text about__text--dim" data-i18n="about.p3">(This is a draft — replace it with your own story, numbers and clients.)</p>
+                <div class="about__chips">
+                    <span class="chip">Reels</span>
+                    <span class="chip">Short-form</span>
+                    <span class="chip">Color grading</span>
+                    <span class="chip">Sound design</span>
+                    <span class="chip">Hooks & pacing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact__card" data-animate>
+                <h2 class="contact__title" data-i18n="contact.title">Let's make your reels stand out</h2>
+                <p class="contact__subtitle" data-i18n="contact.subtitle">Got footage that needs a hook? Tell me about your project — usually reply within a day.</p>
+                <a href="https://t.me/lomeat" target="_blank" rel="noopener" class="btn btn--primary btn--large">
+                    <span data-i18n="contact.cta">Message me on Telegram</span>
+                    <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span class="footer__name">Michael Filipenko</span>
+            <span class="footer__copy" data-i18n="footer.copy">© 2026. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
