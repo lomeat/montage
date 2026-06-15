@@ -317,6 +317,16 @@ img, video { max-width: 100%; display: block; }
 }
 .works__item:hover .works__sound { transform: scale(1.05); }
 .works__item.is-sounding .works__sound { background: rgba(255,255,255,.95); color: var(--bg); }
+
+/* light zoom-blink when sound turns on (rewind cue) */
+.works__item.is-sounding .works__video-wrap video {
+    animation: rewindZoom .6s cubic-bezier(.22,1,.36,1) 1;
+}
+@keyframes rewindZoom {
+    0%   { transform: scale(1); }
+    25%  { transform: scale(1.035); }
+    100% { transform: scale(1); }
+}
 .works__sound svg { width: 18px; height: 18px; }
 
 /* always-visible overlay with metadata (like real reels) */
