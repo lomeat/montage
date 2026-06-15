@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michael Filipenko — Reels Editor</title>
+    <title>M. Filipenko — Reels Editor</title>
     <meta name="description" content="Reels editor for creators & brands. Dynamic short-form video editing that holds attention.">
-    <meta property="og:title" content="Michael Filipenko — Reels Editor">
+    <meta property="og:title" content="M. Filipenko — Reels Editor">
     <meta property="og:description" content="Reels editor for creators & brands.">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -18,10 +18,10 @@
     <!-- Navigation -->
     <nav class="nav" id="nav">
         <div class="nav__container">
-            <a href="#hero" class="nav__logo">Michael Filipenko</a>
+            <a href="#hero" class="nav__logo" data-i18n="brand">M. Filipenko</a>
             <div class="nav__links">
                 <a href="#works" class="nav__link" data-i18n="nav.works">Work</a>
-                <a href="#about" class="nav__link" data-i18n="nav.about">About</a>
+                <a href="#series" class="nav__link" data-i18n="nav.series">Series</a>
                 <a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a>
                 <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
                     <span class="lang-toggle__opt" data-lang="en">EN</span>
@@ -40,7 +40,7 @@
     <div class="mobile-menu" id="mobile-menu">
         <div class="mobile-menu__links">
             <a href="#works" class="mobile-menu__link" data-i18n="nav.works">Work</a>
-            <a href="#about" class="mobile-menu__link" data-i18n="nav.about">About</a>
+            <a href="#series" class="mobile-menu__link" data-i18n="nav.series">Series</a>
             <a href="#contact" class="mobile-menu__link" data-i18n="nav.contact">Contact</a>
             <button class="lang-toggle lang-toggle--mobile" id="lang-toggle-mobile" aria-label="Switch language">
                 <span class="lang-toggle__opt" data-lang="en">EN</span>
@@ -82,34 +82,30 @@
     <section class="works" id="works">
         <div class="container">
             <div class="section-header" data-animate>
-                <span class="section-label" data-i18n="works.label">Portfolio</span>
-                <h2 class="section-title" data-i18n="works.title">Selected work</h2>
-                <p class="section-subtitle" data-i18n="works.subtitle">Tap a reel to play with sound, tap again to pause.</p>
+                <span class="section-label" data-i18n="works.label">Selected work</span>
+                <h2 class="section-title" data-i18n="works.title">Best reels</h2>
+                <p class="section-subtitle" data-i18n="works.subtitle">Tap to toggle sound. Only one reel plays with sound at a time.</p>
             </div>
-            <div class="works__grid" id="works-grid">
-                <!-- Reels are injected by script.js -->
-            </div>
+            <div class="works__grid" id="works-grid"></div>
         </div>
     </section>
 
-    <!-- About -->
-    <section class="about" id="about">
+    <!-- Series -->
+    <section class="series" id="series">
         <div class="container">
             <div class="section-header" data-animate>
-                <span class="section-label" data-i18n="about.label">About</span>
-                <h2 class="section-title" data-i18n="about.title">Who's editing</h2>
+                <span class="section-label" data-i18n="series.label">More work</span>
+                <h2 class="section-title" data-i18n="series.title">Series</h2>
+                <p class="section-subtitle" data-i18n="series.subtitle">Curated collections by channel. Tap a folder to open.</p>
             </div>
-            <div class="about__content" data-animate>
-                <p class="about__text" data-i18n="about.p1">I'm [YOUR NAME], a short-form video editor focused on Reels, Shorts and TikTok. I turn raw footage into fast-paced, story-driven clips built to stop the scroll.</p>
-                <p class="about__text" data-i18n="about.p2">Over the past few years I've worked with creators and brands to sharpen their hooks, tighten pacing and lift retention — so every reel earns its place in the feed.</p>
-                <p class="about__text about__text--dim" data-i18n="about.p3">(This is a draft — replace it with your own story, numbers and clients.)</p>
-                <div class="about__chips">
-                    <span class="chip">Reels</span>
-                    <span class="chip">Short-form</span>
-                    <span class="chip">Color grading</span>
-                    <span class="chip">Sound design</span>
-                    <span class="chip">Hooks & pacing</span>
-                </div>
+            <div class="series__slider-wrap" data-animate>
+                <button class="series__nav series__nav--prev" id="series-prev" aria-label="Previous">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="series__slider" id="series-slider"></div>
+                <button class="series__nav series__nav--next" id="series-next" aria-label="Next">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 4L14 10L8 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
             </div>
         </div>
     </section>
@@ -131,10 +127,25 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer__inner">
-            <span class="footer__name">Michael Filipenko</span>
+            <span class="footer__name" data-i18n="brand">M. Filipenko</span>
             <span class="footer__copy" data-i18n="footer.copy">© 2026. All rights reserved.</span>
         </div>
     </footer>
+
+    <!-- Series Modal (full-screen) -->
+    <div class="modal" id="series-modal" aria-hidden="true">
+        <div class="modal__backdrop" data-modal-close></div>
+        <div class="modal__panel" role="dialog" aria-modal="true">
+            <button class="modal__close" id="modal-close" aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <div class="modal__header">
+                <h3 class="modal__title" id="modal-title">Series</h3>
+                <p class="modal__meta" id="modal-meta"></p>
+            </div>
+            <div class="modal__body" id="modal-body"></div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
